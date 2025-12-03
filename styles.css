@@ -1,0 +1,210 @@
+/* --- Variables de Color Mikasa --- */
+:root {
+    --mikasa-blue: #0038A8;
+    --mikasa-yellow: #FFCC00;
+    --white: #ffffff;
+    --grey-lines: #333;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: #f4f4f4;
+    padding: 20px;
+}
+
+/* --- Barra de Navegación (ni sirve) --- */
+.main-header {
+    background-color: var(--mikasa-blue);
+    border-bottom: 5px solid var(--mikasa-yellow);
+    margin-bottom: 20px;
+    border-radius: 5px;
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-around;
+    padding: 10px 0;
+}
+
+nav ul li a {
+    color: var(--white);
+    text-decoration: none;
+    font-weight: bold;
+    padding: 5px 10px;
+    font-size: 0.9rem;
+    border-right: 1px solid rgba(255,255,255,0.3);
+}
+
+nav ul li:last-child a { border-right: none; }
+nav ul li a:hover { color: var(--mikasa-yellow); }
+
+/* --- Layout Principal --- */
+.main-container {
+    display: grid;
+    grid-template-columns: 20% 55% 20%;
+    gap: 2.5%;
+    min-height: 600px;
+}
+
+/* --- Columna Izquierda --- */
+.left-column {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.big-box {
+    background-color: var(--white);
+    border: 3px solid var(--mikasa-blue);
+    height: 200px;
+    border-radius: 8px;
+    overflow: hidden;
+    display: flex;
+}
+
+.big-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+
+.small-box {
+    background-color: var(--mikasa-yellow);
+    min-height: 60px; /* Cambiado a min-height para que crezca si hay mucho texto */
+    border: 2px solid var(--mikasa-blue);
+    border-radius: 5px;
+    
+    /* Para centrar el texto dentro de la caja */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 8px;
+    text-align: center;
+}
+
+.small-box p {
+    font-size: 0.8rem; /* Letra pequeña para que quepa siuuu */
+    color: var(--mikasa-blue); /* Texto azul sobre fondo amarillo */
+    line-height: 1.2;
+}
+
+/* --- Columna Central --- */
+.center-content {
+    background-color: var(--white);
+    padding: 20px;
+    border: 2px solid var(--mikasa-yellow);
+    border-radius: 8px;
+}
+
+.center-content h1 {
+    font-size: 2rem;
+    color: var(--mikasa-blue);
+    text-transform: uppercase;
+    margin-bottom: 10px;
+    border-bottom: 2px solid var(--mikasa-yellow);
+    display: inline-block;
+}
+
+.description {
+    margin-bottom: 20px;
+    font-style: italic;
+    color: #555;
+    background-color: #fff8e1;
+    padding: 10px;
+    border-left: 4px solid var(--mikasa-blue);
+}
+
+.content-area {
+    width: 100%;
+    height: 400px;
+    background-color: #000;
+    border: 2px solid var(--mikasa-blue);
+    border-radius: 4px;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.content-area video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* --- Columna Derecha (Noticias) --- */
+.right-column {
+    border: 2px solid var(--mikasa-blue);
+    border-radius: 8px;
+    background-color: var(--white);
+    /* Quitamos overflow:hidden para que se vea bien el scroll si hay muchas noticias */
+    display: flex;
+    flex-direction: column;
+}
+
+.news-header {
+    background-color: var(--mikasa-blue);
+    color: var(--white);
+    padding: 10px;
+    text-align: center;
+}
+
+.news-list {
+    list-style: none;
+    padding: 15px;
+    overflow-y: auto; /* Scroll si hay muchas noticias */
+    max-height: 600px;
+}
+
+.news-list li {
+    padding: 10px 0 10px 15px;
+    border-bottom: 1px solid rgba(0, 56, 168, 0.2); /* Línea divisoria suave */
+    color: #333;
+    font-size: 0.85rem;
+    position: relative;
+    line-height: 1.4;
+}
+
+.news-list li strong {
+    color: var(--mikasa-blue); /* Fechas en azul */
+    display: block; /* Pone la fecha arriba del titular */
+    margin-bottom: 2px;
+}
+
+.dot {
+    height: 8px;
+    width: 8px;
+    background-color: var(--mikasa-yellow); /* Punto amarillo */
+    border: 1px solid var(--mikasa-blue);
+    border-radius: 50%;
+    position: absolute;
+    left: 0;
+    top: 15px; /* Alineado con la primera línea de texto */
+}
+
+/* --- Responsividad --- */
+@media (max-width: 768px) {
+    .main-container {
+        grid-template-columns: 1fr;
+    }
+    nav ul {
+        flex-direction: column;
+        text-align: center;
+    }
+    nav ul li a {
+        border-right: none;
+        border-bottom: 1px solid rgba(255,255,255,0.1);
+        display: block;
+    }
+    .big-box { height: 250px; }
+    .content-area { height: 250px; } /* Video más pequeño en celular */
+}
